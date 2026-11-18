@@ -180,12 +180,12 @@ export function next(state: Playback, event: EngineEvent): Playback {
 
 `/bench` was deleted in SITE-5, so these are checked on the homepage. Evidence is under AE-8 in `tasks/todo.md`.
 
-- [ ] **Tap to `playing` under 300 ms**, median of five, on the deployed homepage under "Fast 4G" and 4× CPU, with the snippet a cache `HIT`. Three cases are measured and recorded:
+- [x] **Tap to `playing` under 300 ms**, median of five, on the deployed homepage under "Fast 4G" and 4× CPU, with the snippet a cache `HIT`. Three cases are measured and recorded:
   - the warmed hero lead track, tapped 5 s after load
   - another track, with `intent()` firing on `pointerdown`
   - a track tapped 30 s after load, after the preconnect may have gone idle. This case is recorded either way; if it misses, the fix is an open question rather than a quiet pass
 
-  *Passed on the preview at `ed32600` (medians 173, 264 and 290 ms) and locally with the 18 Nov warm-up change (70, 276 and 281 ms). Left open until the change is deployed and measured there.*
+  *Passed on the preview at `5288d6d`, 18 Nov, with a fresh browser per run: medians of 78, 290 and 281 ms. The slowest single runs were 125, 310 and 306 ms, so the second and third cases have little margin.*
 - [x] Tapping one track while another plays stops the first within the same tap. Fast tapping across all six rows ends on the last one tapped, and the state names it. *Unit tests, and SITE-3 in the browser.*
 - [x] A snippet ends at 30 s on `ended`, and nothing else starts. *AE-5 ended at 30.00 s, and SITE-6 read END 00:30 / 00:30 on the homepage.*
 - [x] Stop, Replay and Close move through the state table as written, checked in unit tests and on the homepage. *SITE-3 by pointer, and SITE-6 by keyboard.*
@@ -217,7 +217,7 @@ All six were answered on 17 Nov 2026: Reno accepted every recommendation. They s
 
 1. **Stop mid-snippet. Decided: the bar goes to its ended look** (Replay, Close, the stream buttons lit) and the row reads played, the same as a snippet that ran to the end. A fan who stops is still at the moment to convert. The alternative is for Stop to close the bar, leaving Close with nothing to do.
 2. **Lock-screen pause. Decided: it stops, as Stop does**, and the lock screen's play replays from the start. The page has no paused state to show, and a snippet is too short to resume.
-3. **Warm the hero's lead track after load. Decided: yes, metadata only.** The estimate Reno approved was one range request of about 8–16 KB, made on every visit whether or not anyone taps. **Measured on 18 Nov it wasn't:** left alone, Brave read 129 kB unthrottled, 99 kB on Fast 4G and 318 kB on Slow 4G. The engine now stops at the index, which reads 66, 36 and 265 kB. That's lower but **still above the estimate**, and whether the Slow 4G figure reflects a real slow connection or how the emulator meters data isn't established. It doesn't count against the 350 KB first-load budget because it runs after load, but it's real data on a fan's plan.
+3. **Warm the hero's lead track after load. Decided: yes, metadata only.** The estimate Reno approved was one range request of about 8–16 KB, made on every visit whether or not anyone taps. **Measured on 18 Nov it wasn't:** left alone, Brave read 129 kB unthrottled, 99 kB on Fast 4G and 318 kB on Slow 4G. The engine now stops at the index, which on the deployed site reads 68, 36 and 250 kB. That's lower but **still above the estimate**, and whether the Slow 4G figure reflects a real slow connection or how the emulator meters data isn't established. It doesn't count against the 350 KB first-load budget because it runs after load, but it's real data on a fan's plan.
 4. **A snippet that fails. Decided: show the ended bar**, so the stream buttons are still there and the fan can hear the full track anyway, with no new design. The alternative is a new error look on `TrackRow` and `NowPlayingBar`, which would mean a design-system change and a canvas check.
 5. **The `/bench` route. Decided: add it in this module, unlinked and `noindex` like `/system`**, and delete it in `site` once the homepage carries the same measurements. Without it, nothing can measure the 300 ms target until `site` is built.
 6. **Stop the snippet when a stream link is followed. Decided: yes.** On desktop the new tab would otherwise play the full track over the snippet. On a phone the streaming app usually interrupts it anyway. It's one `stop()` call in `site`'s wiring, so this answer goes into SPEC-site.md.
