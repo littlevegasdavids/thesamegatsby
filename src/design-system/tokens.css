@@ -124,7 +124,7 @@
   --dg-tape-artwork: 0.045em 0.06em 0 var(--dg-ink-950);
   --dg-grid-line: color-mix(in srgb, var(--dg-ultra-500) 20%, transparent);
   --dg-grid-cell: 32px;
-  --dg-grid-drift: 5s;
+  --dg-grid-drift: 4s;
   --dg-grid-glow: color-mix(in srgb, var(--dg-ultra-500) 30%, transparent);
   --dg-scanline: repeating-linear-gradient(
     0deg,
@@ -159,7 +159,7 @@
     --dg-glow-cover: 0 0 60px color-mix(in srgb, var(--dg-ultra-500) 28%, transparent);
     --dg-grid-line: color-mix(in srgb, var(--dg-ultra-500) 17%, transparent);
     --dg-grid-cell: 40px;
-    --dg-grid-drift: 6s;
+    --dg-grid-drift: 4.8s;
     --dg-grid-glow: color-mix(in srgb, var(--dg-ultra-500) 28%, transparent);
     --dg-vignette: none;
   }
