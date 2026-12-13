@@ -1840,6 +1840,7 @@ Spec: [SPEC-site.md](../SPEC-site.md). Built in its own session at Reno's reques
 ### Checkpoint 14: Reno tests the site in dev
 - [ ] Reno runs `npm run dev` and tries the whole page, then accepts or changes SPEC-site.md's **(new)** decisions
 - [ ] AE-8, on the homepage, after a push he asks for
+- [ ] **Reno must test on his iPhone** at `https://preview-thesamegatsby.renodavids8.workers.dev`: tap a track and hear it, then lock the phone and check the title, cover, play and pause on the lock screen. A desktop browser doesn't count, because Safari on iOS was never tested
 
 ---
 
@@ -1876,5 +1877,6 @@ Spec: [SPEC-claude-design-system.md](../SPEC-claude-design-system.md).
 
 - [ ] **CF-5: Launch**, as phase 4 of the infra spec: add the `www` route, fast-forward `redesign` → `preview` → `main`, add the apex placeholder and the Redirect Rule, then run `scripts/check-edge.sh site`
   - **Decided 13 Dec 2026 (Reno):** launch now. Only `www` gets a domain. DEV and UAT are the laptop, and iPhone checks use `preview-thesamegatsby.renodavids8.workers.dev`. Aero launches unpaid as his accepted risk. The Amazon stand-in stays until a release has an Amazon link. The 18 Nov plan for `preview.thesamegatsby.com` behind Cloudflare Access was dropped before anything was deployed.
-  - **Checked 13 Dec 2026:** `npm run dev` played Welcome to Vapor_City from `media.thesamegatsby.com` with a clean console.
+  - **Checked 13 Dec 2026:** `npm run dev` played Welcome to Vapor_City from `media.thesamegatsby.com` with a clean console. The `preview` branch is pushed, and `preview-thesamegatsby.renodavids8.workers.dev` played the same snippet in the browser pane, and Reno confirmed the link works.
+  - **Open: Reno must test on his iPhone** (Checkpoint 14), on the preview link, before `main` is pushed.
 - [ ] **Pay for Aero** 👤: USD 25 to the author, ask about web use, save the reply as `src/design-system/fonts/aero-licence.md`, then close SPEC.md's open question 1
