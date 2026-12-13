@@ -1874,4 +1874,7 @@ Spec: [SPEC-claude-design-system.md](../SPEC-claude-design-system.md).
 
 ## Deferred until `site` is built
 
-- [ ] **CF-5: Launch**, as phase 4 of the infra spec: merge `redesign` into `main` with the `www` route added, add the apex placeholder and the Redirect Rule, then run `scripts/check-edge.sh site`. It waits until `site` is built and the Aero licence is confirmed
+- [ ] **CF-5: Launch**, as phase 4 of the infra spec: add the `www` route, fast-forward `redesign` → `preview` → `main`, add the apex placeholder and the Redirect Rule, then run `scripts/check-edge.sh site`
+  - **Decided 13 Dec 2026 (Reno):** launch now. Only `www` gets a domain. DEV and UAT are the laptop, and iPhone checks use `preview-thesamegatsby.renodavids8.workers.dev`. Aero launches unpaid as his accepted risk. The Amazon stand-in stays until a release has an Amazon link. The 18 Nov plan for `preview.thesamegatsby.com` behind Cloudflare Access was dropped before anything was deployed.
+  - **Checked 13 Dec 2026:** `npm run dev` played Welcome to Vapor_City from `media.thesamegatsby.com` with a clean console.
+- [ ] **Pay for Aero** 👤: USD 25 to the author, ask about web use, save the reply as `src/design-system/fonts/aero-licence.md`, then close SPEC.md's open question 1

@@ -133,9 +133,9 @@ describe("icons-source.md", () => {
     }
   });
 
-  test("says Amazon Music is a stand-in, to replace before launch", () => {
+  test("says Amazon Music is a stand-in, to replace before its first link", () => {
     assert.match(source, /Amazon Music/);
     assert.match(source, /stand-in/);
-    assert.match(source, /before (public )?launch/);
+    assert.match(source, /before the first release with an Amazon Music link/);
   });
 });

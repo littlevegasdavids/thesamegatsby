@@ -128,7 +128,7 @@ Checked in SITE-6 (17 Nov 2026). Evidence is in its Done note in `tasks/todo.md`
 
 ## Out of scope
 
-- The launch (CF-5), which waits on the Aero licence and Amazon Music's own mark.
+- The launch itself (CF-5), which belongs to `cloudflare-infra`.
 - The missing platform links, which Reno sends later. Their buttons appear when the links land in `songs.json`.
 - `release-kit` and `claude-design-system`.
 

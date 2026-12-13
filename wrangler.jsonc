@@ -6,12 +6,13 @@
   // request, served from the `next build` export.
   "assets": { "directory": "./out", "not_found_handling": "404-page" },
   // Branch pushes upload a version with its own preview URL (CF-4), such as
-  // redesign-thesamegatsby.renodavids8.workers.dev. Wrangler defaults this to
-  // false.
+  // preview-thesamegatsby.renodavids8.workers.dev for the `preview` branch.
+  // Wrangler defaults this to false.
   "preview_urls": true,
   // Keep the production workers.dev address off. Previews work without it, and
   // Wrangler's default (true) would switch it back on at a production deploy.
-  "workers_dev": false
-  // No `routes` yet. www.thesamegatsby.com stays unattached until the site is
-  // ready, and the custom-domain route is added at cutover (CF-5).
+  "workers_dev": false,
+  // PROD. A production deploy attaches www and creates its DNS record and
+  // certificate. Version uploads (the `preview` branch) don't touch it.
+  "routes": [{ "pattern": "www.thesamegatsby.com", "custom_domain": true }]
 }

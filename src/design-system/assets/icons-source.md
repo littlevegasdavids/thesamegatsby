@@ -25,4 +25,4 @@ CC0 waives no trademark rights. Each mark stays its brand's trademark, and the b
 
 ## Amazon Music is a stand-in
 
-Simple Icons 16.36.0 has no Amazon Music mark. Its data has no entry, and the file returns 404. Until Amazon's own mark is sourced, Amazon Music uses the stand-in drawn on the canvas (`Main.dc.html`'s "More" row): a smile and a note, stroked at 1.8 units. It isn't Amazon's mark. Reno chose this on 4 Nov 2026. **It must be replaced before public launch.** Fetching Amazon's mark from its brand pages is a separate ask, under Amazon's terms rather than CC0.
+Simple Icons 16.36.0 has no Amazon Music mark. Its data has no entry, and the file returns 404. Until Amazon's own mark is sourced, Amazon Music uses the stand-in drawn on the canvas (`Main.dc.html`'s "More" row): a smile and a note, stroked at 1.8 units. It isn't Amazon's mark. Reno chose this on 4 Nov 2026. **It must be replaced before the first release with an Amazon Music link (Reno, 13 Dec 2026: no release has one, so fans don't see it).** Fetching Amazon's mark from its brand pages is a separate ask, under Amazon's terms rather than CC0.

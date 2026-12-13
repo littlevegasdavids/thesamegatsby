@@ -21,7 +21,8 @@ The canvas is the reference for looks. SPEC-design-system.md is the contract for
 - Next.js 16 with the App Router, React 19 and TypeScript 5, built with `output: 'export'` into static files in `out/`. There's no server: no API routes, middleware, ISR or server actions.
 - Plain CSS custom properties in `src/design-system/tokens.css`, plus a CSS Module per component. No CSS-in-JS and no Tailwind.
 - Tests run on Node 24's built-in runner with type stripping. It can't import `.tsx`, so testable logic lives in `.ts` files.
-- The site is served by Cloudflare Workers Static Assets, and media comes from R2 at `media.thesamegatsby.com`. DNS is on Cloudflare. Vercel is gone, and `www` points at nothing until launch (CF-5).
+- The site is served by Cloudflare Workers Static Assets, and media comes from R2 at `media.thesamegatsby.com`. DNS is on Cloudflare, and Vercel is gone.
+- PROD is `www.thesamegatsby.com`, deployed from `main`, and the apex 308s to it. DEV and UAT are the laptop: `npm run dev` streams snippets from the same R2 bucket PROD uses. iPhone checks run on `preview-thesamegatsby.renodavids8.workers.dev`, which Workers Builds builds from the `preview` branch.
 - Next 16.4 is newer than most training data. Read the guide in `node_modules/next/dist/docs/` before using an unfamiliar API. If `next dev` writes an `AGENTS.md`, commit it rather than deleting it, because it puts the file back.
 
 ## Commands
@@ -37,7 +38,7 @@ npm run ci          # lint, typecheck, test, then build: what Workers Builds run
 
 ## Working agreement
 
-- **Branch:** all work happens on `redesign`, one conventional commit per task in `tasks/todo.md`. Never push unless Reno asks, because once CF-4 is done a push triggers a Workers build. `main` doesn't move until launch.
+- **Branch:** all work happens on `redesign`, one conventional commit per task in `tasks/todo.md`. Never push unless Reno asks, because a push triggers a Workers build. Code moves by fast-forward only, `redesign` → `preview` → `main`. Only `preview` and `main` are pushed, and a push to `main` deploys production.
 - **Before ticking a task**, check the list at the top of `tasks/todo.md`, including the `/system` and canvas checks for UI tasks.
 - **Ask Reno first** before:
   - adding any dependency or installing a tool
@@ -46,6 +47,6 @@ npm run ci          # lint, typecheck, test, then build: what Workers Builds run
   - uploading to R2, or publishing a Claude artifact
   - changing the capability map or a confirmed assumption in SPEC.md
 - **Never** commit secrets, `.env`, `.dev.vars` or WAV masters, and never serve production media from `r2.dev`.
-- **Aero:** display type only, never below 24 px, and never for body text. Nothing launches publicly in Aero until the author confirms the licence covers web use (SPEC.md, open question 1).
+- **Aero:** display type only, never below 24 px, and never for body text. The site launched in Aero before the licence was paid, as Reno's accepted risk (SPEC.md, open question 1).
 
 SPEC.md's Boundaries and Code style sections hold the full rules.

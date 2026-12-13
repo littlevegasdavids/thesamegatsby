@@ -4,11 +4,11 @@ Module of the [Déjà Gatsby rebuild](SPEC.md). Depends on nothing. `media-pipel
 
 ## Objective
 
-Serve `www.thesamegatsby.com` from Cloudflare Workers Static Assets, and snippets and covers from R2 at `media.thesamegatsby.com`, cached at Cloudflare's edge worldwide. The domain's DNS is on Cloudflare. Everything stays on free tiers.
+Serve `www.thesamegatsby.com` (PROD, the only domain) from Cloudflare Workers Static Assets, and snippets and covers from R2 at `media.thesamegatsby.com`, cached at Cloudflare's edge worldwide. The domain's DNS is on Cloudflare. Everything stays on free tiers.
 
 This module touches systems outside the repo. **Every step marked 🔒 is done only after Reno says yes to that step**, and steps marked 👤 are done by Reno in an account I don't operate.
 
-## Current state (checked 4 Nov 2026)
+## State before launch (checked 4 Nov 2026)
 
 | | |
 |---|---|
@@ -44,12 +44,13 @@ visitor ──► www.thesamegatsby.com ──► Worker "thesamegatsby" (static
   "compatibility_date": "2026-10-26",
   "assets": { "directory": "./out", "not_found_handling": "404-page" },
   "preview_urls": true,
-  "workers_dev": false
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.thesamegatsby.com", "custom_domain": true }]
 }
 ```
 
 - **`preview_urls: true`:** Wrangler 4.153 defaults it to `false`, which would leave branch uploads without a preview URL.
-- **No `routes` until launch:** phase 4 adds `"routes": [{ "pattern": "www.thesamegatsby.com", "custom_domain": true }]`. The production deploy then creates `www`'s DNS record and certificate. Until then, nothing points at the Worker.
+- **The `www` route (CF-5):** a production deploy attaches `www` and creates its DNS record and certificate. Version uploads from `preview` don't touch it.
 
 `public/_headers` (Next copies it into `out/`):
 
@@ -60,6 +61,20 @@ visitor ──► www.thesamegatsby.com ──► Worker "thesamegatsby" (static
 | `/*` | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` |
 
 HTML keeps the static-assets default (`public, max-age=0, must-revalidate`), so a deploy shows up immediately.
+
+### Environments (Reno, 13 Dec 2026)
+
+| Environment | Where | Built from |
+|---|---|---|
+| DEV and UAT | The laptop: `npm run dev` on :3000, or `npm run cf:dev` for the built site | the working tree on `redesign` |
+| iPhone checks | `preview-thesamegatsby.renodavids8.workers.dev` | the `preview` branch, as a Workers Builds version upload |
+| PROD | `www.thesamegatsby.com` | `main` |
+
+Code moves by fast-forward only, `redesign` → `preview` → `main`, and only `preview` and `main` are pushed. A preview link is `<branch>-<worker>.<subdomain>.workers.dev`; Cloudflare offers no dotted form such as `preview.thesamegatsby…`.
+
+**All three use the one media bucket.** `MEDIA_ORIGIN` is fixed to `media.thesamegatsby.com`, and its static `Access-Control-Allow-Origin: *` lets `localhost` stream (checked 13 Dec 2026: `206` with the header, and a snippet played in `npm run dev`). So anything `add-song` uploads is public at once, and a key PROD's `songs.json` still references must never be deleted.
+
+The old `redesign-thesamegatsby.renodavids8.workers.dev` link keeps serving its last build until its alias is removed. Turning off previews on the Domains tab would take `preview-…` down with it.
 
 ### Media bucket
 
@@ -93,8 +108,8 @@ The zone also gets SSL/TLS Full (strict), Always Use HTTPS, minimum TLS 1.2 (on 
    - Add the zone settings, the Cache and Transform Rules, and Tiered Cache.
    - Create the Worker and connect it to GitHub through Workers Builds (see CI/CD below).
    - Verify `redesign` on its preview URL. `www` stays unattached.
-4. **Launch** 🔒. This happens when `site` is built and the Aero licence is confirmed (SPEC.md, open question 1).
-   - Merge `redesign` into `main`, with the `www` custom-domain route added to `wrangler.jsonc`. The production deploy attaches `www`, and Cloudflare creates its record and certificate.
+4. **Launch** 🔒, on Reno's call of 13 Dec 2026. Aero goes live unpaid as his accepted risk (SPEC.md, open question 1).
+   - Fast-forward `main` to `preview`, with the `www` custom-domain route added to `wrangler.jsonc`. The production deploy attaches `www`, and Cloudflare creates its record and certificate.
    - Add the apex's proxied `AAAA 100::` placeholder and the Redirect Rule.
    - Run the acceptance checks below.
 
@@ -116,7 +131,7 @@ Push to deploy, with Workers Builds connected to the GitHub repo. There are no G
 | Secrets | None. The site is static, and media uploads run locally through `add-song` |
 
 **What a push does:**
-- To `redesign` or any other branch: a checked build and a preview URL.
+- To `preview`: a checked build and its link, `preview-thesamegatsby.renodavids8.workers.dev`. `redesign` isn't pushed.
 - To `main`: a checked build, then production.
 
 

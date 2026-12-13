@@ -30,8 +30,8 @@ The site's one job: a visitor taps a track, hears a 30-second snippet, and click
 1. Snippets are 30 s, cut from a start second chosen per song, with short fades. The current files are 15–18 s, so all six get re-cut from the masters.
 2. One dark theme, lifted by the bright accents from the moodboard. No light/dark toggle.
 3. Next.js upgraded and exported as static files. Tokens are plain CSS custom properties. Chakra UI, Emotion, Framer Motion, Howler and react-icons are removed.
-4. Cloudflare serves the site and an R2 bucket at `media.thesamegatsby.com`. DNS is on Cloudflare (since 4 Nov 2026). Reno deleted the Vercel site that day, and the domain points at nothing until the new site launches.
-5. Fonts: Aero (display), Chakra Petch (UI), VT323 (readouts). Reno confirms that Aero's licence covers web use.
+4. Cloudflare serves the site at `www.thesamegatsby.com` and an R2 bucket at `media.thesamegatsby.com`. DNS is on Cloudflare (since 4 Nov 2026). Reno deleted the Vercel site that day. The site launches at `www` with CF-5 (13 Dec 2026).
+5. Fonts: Aero (display), Chakra Petch (UI), VT323 (readouts). Aero's licence isn't settled: Reno launches in it anyway and accepts that risk (open question 1).
 6. The release kit lives at an unlinked route, and the homepage never loads its code.
 
 ### Decisions made since confirmation
@@ -47,7 +47,7 @@ The site's one job: a visitor taps a track, hears a 30-second snippet, and click
 | **Eight platforms.** Five main ones with equal weight (Spotify, Apple Music, YouTube Music, SoundCloud, Bandcamp), plus Amazon Music, Deezer and Tidal behind "More" | Reno's call, with Bandcamp on every release. There's no single primary button. Five fit a 360 px now-playing bar at about 62 px each, and eight wouldn't, so the last three sit one tap away. The six existing songs need their per-release Bandcamp, Amazon Music, Deezer and Tidal links collected when `media-pipeline` rebuilds the catalogue. The mockups link to the Bandcamp artist page for now. |
 | **Socials are Instagram and TikTok only** | Reno's call. SoundCloud and Bandcamp are where people listen and buy, so they sit with each release instead. They sit in the header row, to the right of the wordmark, with no "Follow" label: icons only on a phone, and each icon with its @thesamegatsby handle on desktop. Phones also get the footer "Follow the signal" block. |
 | **Snippets stay AAC in `.m4a`, cut from the WAV masters** | AAC is the best quality per byte that plays in every browser. The current files have their index (`moov` box) at the *end*: all six were muxed by ffmpeg without `+faststart`. A streaming player then has to fetch the end of the file before it can start. `media-pipeline` puts the index first. Its spec settles the bitrate and encoder: 160 kbps from Apple's AAC encoder, which beats ffmpeg's built-in one (decided 4 Nov 2026). |
-| **Push to deploy through Workers Builds** | Reno's call. `main` deploys to production. Every other branch gets a preview URL. The build runs lint, typecheck and tests before building, so a failing check never deploys. CI needs no secrets, because R2 uploads happen locally in `add-song`. |
+| **Push to deploy through Workers Builds** | Reno's call. `main` deploys to production. `preview` gets the hosted test link, `preview-thesamegatsby.renodavids8.workers.dev`, for iPhone checks (Reno, 13 Dec 2026). DEV and UAT otherwise run on the laptop. The build runs lint, typecheck and tests before building, so a failing check never deploys. CI needs no secrets, because R2 uploads happen locally in `add-song`. |
 | **The catalogue holds releases, not just tracks.** Each release is a single, EP or album holding one or more tracks, and each track has a kind: original, remix or edit | Reno wants EPs, albums, remixes and edits grouped. Remixes and edits are a kind of *track*, not a release type, since a remix can come out as a single or sit on an EP. `media-pipeline`'s catalogue schema and `add-song` follow this shape. Which layout the site uses is open question 2. |
 | **No filter or text over cover art** | Reno's call after the first screens. The art stays clean. |
 | **A drifting grid backdrop, even across the page** | Reno picked the grid over the drifting glows, and asked that it not fade out in places. It's still under reduced motion. |
@@ -191,7 +191,7 @@ There's no browser e2e framework for now. Adding one (Playwright) is an ask-firs
 ## Boundaries
 
 **Always**
-- Work on the `redesign` branch. `main` doesn't move until launch.
+- Work on the `redesign` branch. Code moves by fast-forward only, `redesign` → `preview` → `main`, and only `preview` and `main` are pushed. `main` is production.
 - Run `npm run typecheck`, `npm run lint` and `npm test` before every commit.
 - Report first-load size and the Lighthouse score whenever a change touches the homepage.
 - Respect `prefers-reduced-motion`. Keep touch targets at 44 px or more. Keep every text pair at WCAG AA or better.
@@ -210,15 +210,13 @@ There's no browser e2e framework for now. Adding one (Playwright) is an ask-firs
 - Serve production media from `r2.dev`.
 - Change nameservers before every existing DNS record has been inventoried and recreated.
 - Set Aero below 24 px or use it for body text.
-- Launch publicly in Aero before its licence is confirmed.
 
 ## Open questions
 
-1. **Aero's licence: Reno will pay (decided 3 Nov 2026, not yet paid).** dafont lists Aero (by Nirmal Biswas, Picatype Design Studio) as *Donationware*. The author's note reads: "Usage demands USD 25 or more via PayPal to nirmalbiswas@gmail.com". The page says nothing about web embedding or commercial use. Before public launch, Reno will:
+1. **Aero's licence: launched unpaid, Reno's accepted risk (13 Dec 2026).** Paying is still open. dafont lists Aero (by Nirmal Biswas, Picatype Design Studio) as *Donationware*. The author's note reads: "Usage demands USD 25 or more via PayPal to nirmalbiswas@gmail.com". The page says nothing about web embedding or commercial use. Reno chose to launch before paying, knowing the site uses the font against the author's stated terms until he does. To close this, Reno will:
    - pay the USD 25
    - email the author to confirm the payment covers a self-hosted web font plus cover art and social posts for a musician
    - save the reply as `src/design-system/fonts/aero-licence.md`
 
-   Building can go ahead in the meantime.
 
 Questions specific to each module live in that module's spec.
