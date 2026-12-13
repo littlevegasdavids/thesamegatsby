@@ -192,7 +192,7 @@ There's no browser e2e framework for now. Adding one (Playwright) is an ask-firs
 ## Boundaries
 
 **Always**
-- Work on the `redesign` branch. Code moves by fast-forward only, `redesign` → `preview` → `main`, and only `preview` and `main` are pushed. `main` is production.
+- Work on the `develop` branch. Code moves by fast-forward only, `develop` → `preview` → `main`. `main` is production. `develop` replaced `redesign` on 13 Dec 2026 (Reno).
 - Run `npm run typecheck`, `npm run lint` and `npm test` before every commit.
 - Report first-load size and the Lighthouse score whenever a change touches the homepage.
 - Respect `prefers-reduced-motion`. Keep touch targets at 44 px or more. Keep every text pair at WCAG AA or better.

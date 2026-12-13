@@ -7,7 +7,7 @@ Plan: [plan.md](plan.md). Specs: [SPEC.md](../SPEC.md), [SPEC-design-system.md](
 - `npm run ci` passes (from DS-2 on)
 - it has been checked at runtime, not just compiled
 - there's no dead code or debug output
-- it's one commit on `redesign`
+- it's one commit on `develop` (on `redesign` before 13 Dec 2026)
 
 **Every UI task (DS-5 on) also:**
 - is checked on `/system` at 360, 768 and 1280 px, by keyboard, and with reduced motion on

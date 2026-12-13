@@ -38,7 +38,7 @@ npm run ci          # lint, typecheck, test, then build: what Workers Builds run
 
 ## Working agreement
 
-- **Branch:** all work happens on `redesign`, one conventional commit per task in `tasks/todo.md`. Never push unless Reno asks, because a push triggers a Workers build. Code moves by fast-forward only, `redesign` → `preview` → `main`. Only `preview` and `main` are pushed, and a push to `main` deploys production.
+- **Branch:** all work happens on `develop`, one conventional commit per task in `tasks/todo.md`. Never push unless Reno asks, because every push triggers a Workers build. Code moves by fast-forward only, `develop` → `preview` → `main`, and a push to `main` deploys production. `redesign` is retired (13 Dec 2026).
 - **Before ticking a task**, check the list at the top of `tasks/todo.md`, including the `/system` and canvas checks for UI tasks.
 - **Ask Reno first** before:
   - adding any dependency or installing a tool

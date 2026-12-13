@@ -66,11 +66,11 @@ HTML keeps the static-assets default (`public, max-age=0, must-revalidate`), so 
 
 | Environment | Where | Built from |
 |---|---|---|
-| DEV and UAT | The laptop: `npm run dev` on :3000, or `npm run cf:dev` for the built site | the working tree on `redesign` |
+| DEV and UAT | The laptop: `npm run dev` on :3000, or `npm run cf:dev` for the built site | the working tree on `develop` |
 | iPhone checks | `preview-thesamegatsby.renodavids8.workers.dev` | the `preview` branch, as a Workers Builds version upload |
 | PROD | `www.thesamegatsby.com` | `main` |
 
-Code moves by fast-forward only, `redesign` → `preview` → `main`, and only `preview` and `main` are pushed. A preview link is `<branch>-<worker>.<subdomain>.workers.dev`; Cloudflare offers no dotted form such as `preview.thesamegatsby…`.
+Code moves by fast-forward only, `develop` → `preview` → `main` (Reno, 13 Dec 2026: `develop` replaced `redesign`). A preview link is `<branch>-<worker>.<subdomain>.workers.dev`; Cloudflare offers no dotted form such as `preview.thesamegatsby…`.
 
 **All three use the one media bucket.** `MEDIA_ORIGIN` is fixed to `media.thesamegatsby.com`, and its static `Access-Control-Allow-Origin: *` lets `localhost` stream (checked 13 Dec 2026: `206` with the header, and a snippet played in `npm run dev`). So anything `add-song` uploads is public at once, and a key PROD's `songs.json` still references must never be deleted.
 
@@ -131,7 +131,8 @@ Push to deploy, with Workers Builds connected to the GitHub repo. There are no G
 | Secrets | None. The site is static, and media uploads run locally through `add-song` |
 
 **What a push does:**
-- To `preview`: a checked build and its link, `preview-thesamegatsby.renodavids8.workers.dev`. `redesign` isn't pushed.
+- To `develop`: a checked build and its own link, `develop-thesamegatsby.renodavids8.workers.dev`.
+- To `preview`: a checked build and its link, `preview-thesamegatsby.renodavids8.workers.dev`.
 - To `main`: a checked build, then production.
 
 
