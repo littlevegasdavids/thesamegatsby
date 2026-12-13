@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { markSrc } from "./marks";
 import { token } from "./tokens";
 
-// The share card: the wordmark and the sparkle on the night-sky ground, with
+// The share card: the wordmark and the sparkle on the black dark-mode ground, with
 // no other text (SPEC-site.md). Rendered once at build into out/.
 export const alt = "Déjà Gatsby";
 export const size = { width: 1200, height: 630 };

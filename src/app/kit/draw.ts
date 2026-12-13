@@ -9,10 +9,10 @@ const COLOURS = {
   glow: "var(--dg-grid-glow)",
   grid: "var(--dg-grid-line)",
   line: "var(--dg-line)",
-  coverGlow: "color-mix(in srgb, var(--dg-ultra-500) 25%, transparent)",
+  coverGlow: "var(--dg-glow-tint-cover)",
   bone: "var(--dg-fg)",
-  ultra: "var(--dg-ultra-500)",
-  hazard: "color-mix(in srgb, var(--dg-hazard-500) 55%, transparent)",
+  ultra: "var(--dg-tape-near)",
+  hazard: "var(--dg-tape-far)",
   accent: "var(--dg-accent)",
   star: "var(--dg-star)",
 } as const;

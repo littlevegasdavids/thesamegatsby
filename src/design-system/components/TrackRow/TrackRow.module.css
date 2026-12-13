@@ -6,8 +6,8 @@
    tokens. Every height is border-box, the hairline included.
 
    States snap, with no transition. A lit row (loading, playing or played)
-   takes the raised surface and an amber title and time. A running row
-   (loading or playing) fills its ring amber with the stop square. Hover is
+   inverts to the other mode's ground and text. A running row (loading or
+   playing) fills its ring with the stop square. Hover is
    the desktop boards', for a real pointer only. tests/track-row.test.ts
    holds this to the spec. */
 
@@ -47,7 +47,21 @@
 }
 
 .lit {
-  background-color: var(--dg-surface-raised);
+  /* Lit inverts: the other mode's ground, and every colour inside it
+     follows, since they all read these tokens. The focus ring sits outside
+     the row on the page's ground, so --dg-focus stays. */
+  background-color: var(--dg-inverse-bg);
+  --dg-fg: var(--dg-inverse-fg);
+  --dg-fg-muted: var(--dg-inverse-muted);
+  --dg-fg-subtle: var(--dg-inverse-subtle);
+  --dg-accent: var(--dg-inverse-fg);
+  --dg-on-accent: var(--dg-inverse-bg);
+  --dg-star: var(--dg-inverse-fg);
+  --dg-rec: var(--dg-inverse-subtle);
+  --dg-outline: var(--dg-inverse-subtle);
+  --dg-line: var(--dg-inverse-line);
+  --dg-glow-accent: none;
+  --dg-glow-accent-box: none;
 }
 
 .index {
@@ -167,7 +181,7 @@
     background-color: var(--dg-surface);
   }
 
-  .nested:hover {
+  .nested:not(.lit):hover {
     background-color: var(--dg-surface-raised);
   }
 }

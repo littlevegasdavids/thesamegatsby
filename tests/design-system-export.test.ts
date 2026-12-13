@@ -5,7 +5,7 @@ import { COVER_HTML, README, buildTokens, specUsage } from "../scripts/design-sy
 
 const css = readFileSync(new URL("../src/design-system/tokens.css", import.meta.url), "utf8");
 const spec = readFileSync(new URL("../SPEC-design-system.md", import.meta.url), "utf8");
-const { tokens, skipped } = buildTokens(css, spec);
+const { tokens } = buildTokens(css, spec);
 const NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 
 describe("tokens.json for the Design System artifact", () => {
@@ -13,28 +13,36 @@ describe("tokens.json for the Design System artifact", () => {
   const all = lists.flat();
 
   test("reads the spec's usage notes", () => {
-    assert.match(specUsage(spec).get("--dg-ink-950") ?? "", /Page ground/);
+    assert.match(specUsage(spec).get("--dg-black") ?? "", /dark ground/);
+    assert.equal(specUsage(spec).get("--dg-fg-muted"), "Dark: white / gray-300 / gray-500. Light: black / gray-700 / gray-600.");
   });
 
-  test("keeps the palette's exact values, and semantic colours as aliases", () => {
-    const find = (name: string) => tokens.color.tokens.find((token) => token.name === name)?.value;
-    assert.equal(find("ink-950"), "#07080d");
-    assert.equal(find("sodium-400"), "#ffb23f");
-    assert.equal(find("bg"), "{ink-950}");
-    assert.equal(find("accent"), "{sodium-400}");
+  const find = (name: string) => tokens.color.tokens.find((token) => token.name === name)?.value;
+
+  test("ships a dark and a light theme, dark first", () => {
+    assert.deepEqual(tokens.color.themes.map(({ id }) => id), ["dark", "light"]);
+  });
+
+  test("keeps the palette's exact values, and semantic colours as aliases in each mode", () => {
+    assert.equal(find("black"), "#000000");
+    assert.equal(find("gray-950"), "#0f0f0f");
+    assert.deepEqual(find("bg"), { dark: "{black}", light: "{white}" });
+    assert.deepEqual(find("accent"), { dark: "{white}", light: "{black}" });
+  });
+
+  test("writes translucent mixes as rgba(), per mode", () => {
+    assert.deepEqual(find("surface-glass"), { dark: "rgba(15, 15, 15, 0.82)", light: "rgba(245, 245, 245, 0.82)" });
+    assert.deepEqual(find("grid-line"), { dark: "rgba(255, 255, 255, 0.09)", light: "rgba(0, 0, 0, 0.07)" });
   });
 
   test("uses only values the artifact can read", () => {
     const names = new Set(tokens.color.tokens.map(({ name }) => name));
     for (const { name, value } of tokens.color.tokens) {
-      const alias = /^\{(.+)\}$/.exec(value)?.[1];
-      assert.ok(alias ? names.has(alias) : /^#[0-9a-f]{6}$/.test(value), `${name}: ${value}`);
+      for (const one of typeof value === "string" ? [value] : Object.values(value)) {
+        const alias = /^\{(.+)\}$/.exec(one)?.[1];
+        assert.ok(alias ? names.has(alias) : /^(#[0-9a-f]{6}|rgba\(\d+, \d+, \d+, [\d.]+\))$/.test(one), `${name}: ${one}`);
+      }
     }
-  });
-
-  test("lists what it can't express, rather than dropping it silently", () => {
-    assert.ok(skipped.includes("surface-glass"));
-    assert.ok(skipped.includes("grid-line"));
   });
 
   test("gives every token a valid unique name and a usage note", () => {
@@ -75,6 +83,8 @@ describe("the cover", () => {
     assert.match(COVER_HTML.split("\n")[0], /^<!-- @dsCard height=288 -->$/);
     assert.doesNotMatch(COVER_HTML, /<(img|iframe|object|embed)\b/);
     assert.doesNotMatch(COVER_HTML, /#[0-9a-f]{3,8}\b/i);
+    // Semantic tokens only for the ground and text, so it follows the theme.
+    assert.match(COVER_HTML, /background: var\(--bg\)/);
     assert.match(COVER_HTML, /Déjà Gatsby/);
   });
 });

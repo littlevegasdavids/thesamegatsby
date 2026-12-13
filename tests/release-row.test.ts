@@ -213,8 +213,17 @@ describe("ReleaseRow's layout", () => {
 });
 
 describe("ReleaseRow's looks", () => {
-  test("lights a single on the raised surface, with an amber title and cover outline", () => {
-    assert.equal(value(NARROW, ".lit", "background-color"), "var(--dg-surface-raised)");
+  test("lights a single by inverting it, with the title and cover outline in the accent", () => {
+    assert.equal(value(NARROW, ".lit", "background-color"), "var(--dg-inverse-bg)");
+    for (const [token, inverse] of [
+      ["--dg-fg", "--dg-inverse-fg"],
+      ["--dg-fg-muted", "--dg-inverse-muted"],
+      ["--dg-fg-subtle", "--dg-inverse-subtle"],
+      ["--dg-accent", "--dg-inverse-fg"],
+      ["--dg-on-accent", "--dg-inverse-bg"],
+      ["--dg-line", "--dg-inverse-line"],
+    ]) assert.equal(value(NARROW, ".lit", token), `var(${inverse})`, token);
+    assert.equal(value(NARROW, ".lit", "--dg-focus"), undefined, "the focus ring sits on the page, so it keeps the page's colour");
     assert.equal(value(NARROW, ".lit", "border-radius"), "var(--dg-radius-m)");
     assert.equal(value(NARROW, ".lit .title", "color"), "var(--dg-accent)");
     assert.equal(value(NARROW, ".lit .cover", "outline"), "1px solid var(--dg-accent)");

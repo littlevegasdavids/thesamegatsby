@@ -3,8 +3,8 @@
    are TrackRow's, so a nested track's number starts under the release
    title. Every height is border-box, the hairline included.
 
-   A single lights like a TrackRow: the raised surface, an amber title and
-   cover outline, the sparkle in the meta, and an amber ring while it runs.
+   A single lights like a TrackRow: the row inverts to the other mode, with
+   a cover outline, the sparkle in the meta, and an amber ring while it runs.
    An expanded EP or album sticks under the filter on the opaque surface,
    inside its group (a plain wrapper round the row and its tracks), so it
    leaves with its last track. Only the title clips: overflow on the row or
@@ -46,7 +46,21 @@
 }
 
 .lit {
-  background-color: var(--dg-surface-raised);
+  /* Lit inverts: the other mode's ground, and every colour inside it
+     follows, since they all read these tokens. The focus ring sits outside
+     the row on the page's ground, so --dg-focus stays. */
+  background-color: var(--dg-inverse-bg);
+  --dg-fg: var(--dg-inverse-fg);
+  --dg-fg-muted: var(--dg-inverse-muted);
+  --dg-fg-subtle: var(--dg-inverse-subtle);
+  --dg-accent: var(--dg-inverse-fg);
+  --dg-on-accent: var(--dg-inverse-bg);
+  --dg-star: var(--dg-inverse-fg);
+  --dg-rec: var(--dg-inverse-subtle);
+  --dg-outline: var(--dg-inverse-subtle);
+  --dg-line: var(--dg-inverse-line);
+  --dg-glow-accent: none;
+  --dg-glow-accent-box: none;
   border-radius: var(--dg-radius-m);
 }
 

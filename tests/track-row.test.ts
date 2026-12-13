@@ -139,7 +139,19 @@ describe("TrackRow's layout", () => {
   test("puts a nested row on the translucent surface, and a list row on nothing", () => {
     assert.equal(value(NARROW, ".nested", "background-color"), "var(--dg-surface-translucent)");
     assert.equal(value(NARROW, ".row", "background-color"), "transparent");
-    assert.equal(value(NARROW, ".lit", "background-color"), "var(--dg-surface-raised)");
+    assert.equal(value(NARROW, ".lit", "background-color"), "var(--dg-inverse-bg)");
+  });
+
+  test("inverts a lit row: every colour inside it reads the inverse tokens", () => {
+    for (const [token, inverse] of [
+      ["--dg-fg", "--dg-inverse-fg"],
+      ["--dg-fg-muted", "--dg-inverse-muted"],
+      ["--dg-fg-subtle", "--dg-inverse-subtle"],
+      ["--dg-accent", "--dg-inverse-fg"],
+      ["--dg-on-accent", "--dg-inverse-bg"],
+      ["--dg-line", "--dg-inverse-line"],
+    ]) assert.equal(value(NARROW, ".lit", token), `var(${inverse})`, token);
+    assert.equal(value(NARROW, ".lit", "--dg-focus"), undefined, "the focus ring sits on the page, so it keeps the page's colour");
   });
 
   test("fixes the number, time and ring columns, so a state change moves nothing", () => {
@@ -193,7 +205,7 @@ describe("TrackRow's looks", () => {
   test("hovers only where there's a real pointer, as the desktop boards draw it", () => {
     assert.doesNotMatch(NARROW + WIDE, /:hover/);
     assert.equal(value(HOVER, ".list:not(.lit):hover", "background-color"), "var(--dg-surface)");
-    assert.equal(value(HOVER, ".nested:hover", "background-color"), "var(--dg-surface-raised)");
+    assert.equal(value(HOVER, ".nested:not(.lit):hover", "background-color"), "var(--dg-surface-raised)");
   });
 
   test("snaps between states, with no transition or animation", () => {

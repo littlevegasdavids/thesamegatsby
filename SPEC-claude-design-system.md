@@ -14,7 +14,7 @@ Publish Déjà Gatsby as a Design System artifact in Claude, so Claude can make 
 
 | File | From |
 |---|---|
-| `tokens.json` | `src/design-system/tokens.css`, with usage notes from SPEC-design-system.md. 30 colours, 9 spaces, 4 radii and 10 type styles |
+| `tokens.json` | `src/design-system/tokens.css`, with usage notes from SPEC-design-system.md. 51 colours in two themes, **Dark** (first, the default) and **Light**, plus 9 spaces, 4 radii and 10 type styles. A colour that differs by mode carries both values. Translucent mixes are written as `rgba()`, because the token format refuses `color-mix()` |
 | `README.md` | The brand book: voice, foundations, type rules, marks, and the post and story recipe from SPEC-release-kit.md |
 | `components/Cover/preview.html` | The system's cover |
 | `fonts/` | Chakra Petch 400 and 600, and VT323, all under the OFL |
@@ -23,7 +23,7 @@ Publish Déjà Gatsby as a Design System artifact in Claude, so Claude can make 
 ## What's left out, and why
 
 - **Aero's font file,** until its licence is confirmed (SPEC.md, open question 1). The outlined wordmark needs no font, but **Claude can't set a release title in Aero until the file is added**, which limits the success criterion above.
-- **Six translucent colours** (`surface-glass`, `surface-translucent`, `field`, `accent-wash`, `grid-line`, `grid-glow`), because the artifact's token format refuses `color-mix()`. The brand book describes how they're used.
+- **The shapes of glows, shadows and the tape** (offsets and blurs). Their tint colours are in `tokens.json`; the brand book says where the shapes live.
 - **React components.** The brand book and tokens are what artwork needs, and the live components stay in the site.
 
 ## To publish, with Reno's OK
@@ -36,7 +36,7 @@ Publish Déjà Gatsby as a Design System artifact in Claude, so Claude can make 
 
 ## Testing
 
-`tests/design-system-export.test.ts` checks that token names are valid and unique, values are ones the artifact can read, every token has a usage note, the type sizes are right, Aero's file is absent, and the brand book and cover keep their rules. The cover was rendered and checked by eye.
+`tests/design-system-export.test.ts` checks that token names are valid and unique, values are ones the artifact can read in both themes, every token has a usage note, the type sizes are right, Aero's file is absent, and the brand book and cover keep their rules. The cover was rendered and checked by eye.
 
 ## Success criteria
 

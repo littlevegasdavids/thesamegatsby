@@ -18,11 +18,11 @@
    it on type; artwork is V7, as --dg-tape-artwork. tests/wordmark.test.ts
    keeps these equal to the tokens. */
 .hazard {
-  fill: color-mix(in srgb, var(--dg-hazard-500) 55%, transparent);
+  fill: var(--dg-tape-far);
 }
 
 .ultra {
-  fill: var(--dg-ultra-500);
+  fill: var(--dg-tape-near);
 }
 
 .bone {
@@ -30,7 +30,7 @@
 }
 
 .ink {
-  fill: var(--dg-ink-950);
+  fill: var(--dg-black);
 }
 
 .white {

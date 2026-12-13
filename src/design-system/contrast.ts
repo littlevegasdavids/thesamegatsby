@@ -7,16 +7,22 @@ export type Tokens = Map<string, string>;
 
 const MEDIA = /^@media\s*\(\s*min-width:\s*(\d+)px\s*\)$/;
 
-// The custom properties tokens.css sets on :root at one viewport width: the
-// phone values, then each `@media (min-width: …px)` block the width reaches.
-// Any other rule throws, so nothing in the file escapes the contrast test.
-export function parseTokens(css: string, width: number): Tokens {
+export type Mode = "dark" | "light";
+
+const LIGHT = ':root[data-theme="light"]';
+
+// The custom properties tokens.css sets on :root at one viewport width, in one
+// colour mode: the phone values, the light block when the mode is light, then
+// each `@media (min-width: …px)` block the width reaches. Dark is the default
+// :root. Any other rule throws, so nothing in the file escapes the contrast
+// test.
+export function parseTokens(css: string, width: number, mode: Mode = "dark"): Tokens {
   const tokens: Tokens = new Map();
-  readRules(css.replace(/\/\*[\s\S]*?\*\//g, ""), width, tokens);
+  readRules(css.replace(/\/\*[\s\S]*?\*\//g, ""), width, mode, tokens);
   return tokens;
 }
 
-function readRules(css: string, width: number, tokens: Tokens): void {
+function readRules(css: string, width: number, mode: Mode, tokens: Tokens): void {
   let start = 0;
   for (let open = css.indexOf("{"); open !== -1; open = css.indexOf("{", start)) {
     const prelude = css.slice(start, open).trim();
@@ -24,8 +30,10 @@ function readRules(css: string, width: number, tokens: Tokens): void {
     const body = css.slice(open + 1, close);
     const media = MEDIA.exec(prelude);
     if (prelude === ":root") readDeclarations(body, tokens);
-    else if (media) {
-      if (width >= Number(media[1])) readRules(body, width, tokens);
+    else if (prelude === LIGHT) {
+      if (mode === "light") readDeclarations(body, tokens);
+    } else if (media) {
+      if (width >= Number(media[1])) readRules(body, width, mode, tokens);
     } else throw new Error(`tokens.css: unsupported rule "${prelude}"`);
     start = close + 1;
   }

@@ -1873,6 +1873,19 @@ Spec: [SPEC-claude-design-system.md](../SPEC-claude-design-system.md).
 
 ---
 
+## Phase 17: black and white
+
+Spec: [SPEC-design-system.md](../SPEC-design-system.md) › Colour modes. Reno's call, 13 Dec 2026, replacing SPEC.md's assumption 2.
+
+- [x] **BW-1: Black and white, with a dark and a light mode**
+  - **Done 13 Dec 2026, on `draft/black-white`; Reno approved it in the browser pane.** Every UI colour is black, white or a neutral grey; covers keep their colour. A header toggle switches modes, the first visit follows the device, and the choice is saved. A lit row inverts. `/kit` is always dark. The Design System export ships both modes.
+    - **Tests:** 898 pass. Every contrast pair is checked in both modes, plus the inverse pairs and outline at 3:1. New `tests/theme-toggle.test.ts` runs the head script against a stand-in page. `npm run ci` passes.
+    - **Checked in the browser pane:** light at 360 px with the toggle at 44 × 44 and no sideways scroll; `/kit` dark with light saved; `/system` with both modes' values and no console errors; the grid at 4.8 s at 1280 px.
+    - **Not checked:** Reno's iPhone, Safari, and the white favicon star on a light browser tab bar.
+- [x] **BW-2: The backdrop grid drifts 25% faster**: 4 s, or 4.8 s from 768 px
+
+---
+
 ## Deferred until `site` is built
 
 - [ ] **CF-5: Launch**, as phase 4 of the infra spec: add the `www` route, fast-forward `redesign` → `preview` → `main`, add the apex placeholder and the Redirect Rule, then run `scripts/check-edge.sh site`

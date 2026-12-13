@@ -19,9 +19,9 @@ Reno opens an unlinked page, picks a track, optionally swaps in another cover, a
 
 ## The artwork **(new)**
 
-- **Ground:** the site's night sky, with its grid and glow.
+- **Ground:** the site's dark-mode black, with its grid and glow. The kit always draws dark, whatever mode the site is in.
 - **Cover:** 920 px square, 80 px from each side, rounded, with its hairline and glow. **Nothing is drawn over it** (SPEC.md).
-- **Label:** the sparkle and "NEW SINGLE", "NEW EP", "NEW ALBUM", "NEW REMIX" or "NEW EDIT" in VT323, amber.
+- **Label:** the sparkle and "NEW SINGLE", "NEW EP", "NEW ALBUM", "NEW REMIX" or "NEW EDIT" in VT323, in the accent (white).
 - **Title:** the track's title in Aero with the V5 stacked tape, as large as fits: two lines at most on the post, and three on the story.
 - **Wordmark:** the outlined V5 wordmark.
 - **Post:** cover, label, title, wordmark, top to bottom.

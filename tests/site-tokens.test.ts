@@ -53,7 +53,11 @@ describe("tokenValue", () => {
 
 describe("token, from the real tokens.css", () => {
   test("reads the page's ground and the star's colour", () => {
-    assert.equal(token("--dg-bg"), "#07080D");
-    assert.equal(token("--dg-star"), "#F4E409");
+    assert.equal(token("--dg-bg"), "#000000");
+    assert.equal(token("--dg-star"), "#FFFFFF");
+  });
+
+  test("reads the dark mode, which :root writes before the light block", () => {
+    assert.equal(token("--dg-fg"), "#FFFFFF");
   });
 });

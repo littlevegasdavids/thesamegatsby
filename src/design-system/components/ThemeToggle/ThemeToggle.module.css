@@ -1,0 +1,49 @@
+/* The light/dark switch in the header: a 44 px target like the header's
+   social icons, its icon in the text colour. Dark shows the sun (switch to
+   light), light shows the moon. Hover snaps, for a real pointer only. */
+
+.toggle {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--dg-radius-m);
+  background-color: transparent;
+  color: var(--dg-fg);
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--dg-focus);
+  outline-offset: 2px;
+}
+
+.toggle:active {
+  transform: translateY(1px);
+}
+
+.moon {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .sun {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .moon {
+  display: block;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    border-color: var(--dg-outline);
+    background-color: var(--dg-surface-raised);
+  }
+}

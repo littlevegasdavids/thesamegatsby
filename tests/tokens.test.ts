@@ -74,6 +74,12 @@ describe("parseTokens", () => {
     assert.equal(parseTokens(css, 360).has("--dg-commented"), false);
   });
 
+  test("reads the light block only in light mode", () => {
+    const modes = `:root { --dg-bg: #000000; } :root[data-theme="light"] { --dg-bg: #FFFFFF; }`;
+    assert.equal(parseTokens(modes, 360).get("--dg-bg"), "#000000");
+    assert.equal(parseTokens(modes, 360, "light").get("--dg-bg"), "#FFFFFF");
+  });
+
   test("throws on any other rule, so nothing in tokens.css goes unread", () => {
     assert.throws(
       () => parseTokens("@media (prefers-reduced-motion: reduce) { :root { --dg-dur-1: 0ms; } }", 360),
@@ -165,6 +171,15 @@ describe("tokens.css", () => {
     assert.equal(SPEC_TOKENS.has("--dg-dur"), false);
   });
 
+  test("changes only colour tokens in light mode", () => {
+    const dark = parseTokens(css, 360);
+    const light = parseTokens(css, 360, "light");
+    assert.deepEqual([...light.keys()].sort(), [...dark.keys()].sort());
+    const changed = [...light].filter(([name, value]) => dark.get(name) !== value).map(([name]) => name);
+    assert.ok(changed.includes("--dg-bg"));
+    for (const name of changed) assert.doesNotThrow(() => resolveColor(light, name), name);
+  });
+
   test("defines every token in the spec", () => {
     const tokens = parseTokens(css, 360);
     assert.deepEqual([...SPEC_TOKENS].filter((name) => !tokens.has(name)), []);
@@ -191,13 +206,20 @@ describe("tokens.css", () => {
     { fg: "--dg-rec", bg: "--dg-bg", needs: 4.5 },
     { fg: "--dg-link", bg: "--dg-bg", needs: 4.5 },
     { fg: "--dg-on-panel", bg: "--dg-panel", needs: 4.5 },
+    // A lit row's text, on the other mode's ground.
+    { fg: "--dg-inverse-fg", bg: "--dg-inverse-bg", needs: 4.5 },
+    { fg: "--dg-inverse-muted", bg: "--dg-inverse-bg", needs: 4.5 },
+    { fg: "--dg-inverse-subtle", bg: "--dg-inverse-bg", needs: 4.5 },
+    // Borders on interactive components.
+    { fg: "--dg-outline", bg: "--dg-bg", needs: 3 },
   ];
 
   // Colours don't change at 768 px today, but a desktop override would only
-  // show up in the desktop set.
+  // show up in the desktop set. Every pair is checked in both modes.
+  for (const mode of ["dark", "light"] as const)
   for (const width of [360, 1280]) {
-    describe(`contrast at ${width} px`, () => {
-      const tokens = parseTokens(css, width);
+    describe(`${mode} contrast at ${width} px`, () => {
+      const tokens = parseTokens(css, width, mode);
       for (const { fg, bg, over, needs } of PAIRS) {
         const where = over ? ` (over ${over})` : "";
         test(`${fg} on ${bg}${where} reaches ${needs}:1`, () => {

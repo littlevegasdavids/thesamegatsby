@@ -71,8 +71,8 @@ AVIF isn't used. WebP is within about 10% of it at these sizes (media-pipeline's
   - **(new)** The description reads "Hear 30 seconds of every Déjà Gatsby track, then stream it in full."
   - `metadataBase` and the canonical URL are `https://www.thesamegatsby.com` (SPEC.md: the canonical host stays `www`).
   - Open Graph `website`, and a `summary_large_image` card.
-  - `theme-color` is `--dg-bg`.
-- **Share image (new):** `src/app/opengraph-image.tsx` renders 1200 × 630 at build time through `next/og`: the wordmark from `assets/wordmark.svg` and the sparkle, on the night-sky ground. It uses no web fonts, because `next/og` can't read WOFF2. Colours are read from `tokens.css` at build, so no hex enters the TSX.
+  - `theme-color` follows the mode: `--dg-white` for a light device, `--dg-black` for a dark one.
+- **Share image (new):** `src/app/opengraph-image.tsx` renders 1200 × 630 at build time through `next/og`: the wordmark from `assets/wordmark.svg` and the sparkle, on the black dark-mode ground. It uses no web fonts, because `next/og` can't read WOFF2. Colours are read from `tokens.css` at build, so no hex enters the TSX.
 - **Icons:**
   - `src/app/icon.svg` is the sparkle star.
   - **(new)** `src/app/apple-icon.tsx` renders the star on the ground at 180 px.

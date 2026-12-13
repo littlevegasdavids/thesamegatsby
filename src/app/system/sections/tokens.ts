@@ -6,33 +6,37 @@ import { tokenContrast, type Tokens } from "../../../design-system/contrast.ts";
 
 export type Swatch = { token: string; name: string; role?: string };
 
-// The style tile's twelve, with its names and in its order. Where the tile
-// gives a role instead of a ratio, the colour isn't used for text. White and
-// black aren't on the tile.
+// Black, white and the neutral greys, darkest to lightest. Where a role is
+// given instead of a ratio, the colour isn't used for text in dark mode.
 export const PRIMITIVES: readonly Swatch[] = [
-  { token: "--dg-ink-950", name: "Tape black", role: "Ground" },
-  { token: "--dg-ink-900", name: "Night sky", role: "Surface" },
-  { token: "--dg-ink-800", name: "Bar", role: "Raised" },
-  { token: "--dg-ink-700", name: "Hairline", role: "Lines" },
-  { token: "--dg-bone-100", name: "Bone" },
-  { token: "--dg-bone-300", name: "Bone muted" },
-  { token: "--dg-bone-500", name: "Bone subtle" },
-  { token: "--dg-sodium-400", name: "Sodium" },
-  { token: "--dg-signal-300", name: "Signal" },
-  { token: "--dg-hazard-500", name: "Hazard" },
-  { token: "--dg-ultra-500", name: "Ultramarine", role: "Panels" },
-  { token: "--dg-ultra-300", name: "Ultra light" },
-  { token: "--dg-white", name: "White", role: "Artwork" },
-  { token: "--dg-black", name: "Black", role: "Shadows" },
+  { token: "--dg-black", name: "Black", role: "Dark ground" },
+  { token: "--dg-gray-950", name: "Gray 950", role: "Dark surface" },
+  { token: "--dg-gray-900", name: "Gray 900", role: "Dark raised" },
+  { token: "--dg-gray-800", name: "Gray 800", role: "Dark lines" },
+  { token: "--dg-gray-700", name: "Gray 700" },
+  { token: "--dg-gray-600", name: "Gray 600" },
+  { token: "--dg-gray-500", name: "Gray 500" },
+  { token: "--dg-gray-300", name: "Gray 300" },
+  { token: "--dg-gray-200", name: "Gray 200" },
+  { token: "--dg-gray-100", name: "Gray 100" },
+  { token: "--dg-gray-50", name: "Gray 50" },
+  { token: "--dg-white", name: "White" },
 ];
 
 // SPEC-design-system.md › Semantic tokens, in its order. --dg-glass-filter
-// isn't a colour; it's shown with the glass surface (DS-7).
+// isn't a colour; it's shown with the glass surface (DS-7). The tints that
+// colour shadows, glows and textures are swatches here too, so every colour
+// token shows its value in both modes in one place.
 export const SEMANTIC: readonly string[] = [
   "--dg-bg", "--dg-surface", "--dg-surface-raised", "--dg-surface-glass",
   "--dg-surface-translucent", "--dg-field", "--dg-accent-wash", "--dg-line", "--dg-outline",
   "--dg-fg", "--dg-fg-muted", "--dg-fg-subtle", "--dg-accent", "--dg-on-accent",
   "--dg-focus", "--dg-star", "--dg-rec", "--dg-link", "--dg-panel", "--dg-on-panel",
+  "--dg-inverse-bg", "--dg-inverse-fg", "--dg-inverse-muted", "--dg-inverse-subtle", "--dg-inverse-line",
+  "--dg-tape-near", "--dg-tape-far",
+  "--dg-shadow-tint", "--dg-shadow-tint-menu", "--dg-shadow-tint-bar",
+  "--dg-glow-tint", "--dg-glow-tint-box", "--dg-glow-tint-cover",
+  "--dg-scanline-tint", "--dg-vignette-tint", "--dg-sticker-edge", "--dg-sticker-offset",
 ];
 
 // The CSS class each sample is set in: system.module.css gives it the face,
@@ -57,8 +61,9 @@ export const TYPE_SCALE: readonly TypeSample[] = [
   { token: "--dg-text-readout-s", look: "readoutSmall", face: "VT323", use: "Row meta, counts, the lead-track note", sample: "PLAYING 00:12" },
 ];
 
-// The contrast of a colour token on the page ground, as the style tile
-// writes it. Translucent tokens are composited over --dg-bg first.
+// The contrast of a colour token on the page ground of the mode `tokens`
+// was parsed in: black for dark, white for light. Translucent tokens are
+// composited over --dg-bg first.
 export function ratioOnBg(tokens: Tokens, token: string): string {
   return `${tokenContrast(tokens, token, "--dg-bg").toFixed(1)}:1`;
 }

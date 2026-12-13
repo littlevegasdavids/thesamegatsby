@@ -39,18 +39,25 @@ describe("/system tokens section", () => {
     assert.deepEqual([...new Set(TYPE_SCALE.map((sample) => sample.token))].sort(), sizes.sort());
   });
 
-  // The style tile's captions, so a drift in tokens.css shows up here before
-  // it shows up on the canvas check. Ultra light is 7.547:1; the tile rounds
-  // it to 7.6.
-  test("gives the style tile's ratios on tape black", () => {
-    const ratios = Object.fromEntries(PRIMITIVES.map((swatch) => [swatch.name, ratioOnBg(tokens, swatch.token)]));
-    assert.equal(ratios["Bone"], "16.8:1");
-    assert.equal(ratios["Bone muted"], "9.9:1");
-    assert.equal(ratios["Bone subtle"], "5.4:1");
-    assert.equal(ratios["Sodium"], "11.1:1");
-    assert.equal(ratios["Signal"], "15.2:1");
-    assert.equal(ratios["Hazard"], "6.0:1");
-    assert.equal(ratios["Ultra light"], "7.5:1");
+  // The captions, so a drift in tokens.css shows up here before it shows up
+  // on the page. They match SPEC-design-system.md's contrast table.
+  test("gives each text grey's ratio on black and on white", () => {
+    const light = parseTokens(css, 360, "light");
+    const onBlack = Object.fromEntries(PRIMITIVES.map((swatch) => [swatch.name, ratioOnBg(tokens, swatch.token)]));
+    const onWhite = Object.fromEntries(PRIMITIVES.map((swatch) => [swatch.name, ratioOnBg(light, swatch.token)]));
+    assert.equal(onBlack["White"], "21.0:1");
+    assert.equal(onBlack["Gray 300"], "11.4:1");
+    assert.equal(onBlack["Gray 500"], "6.2:1");
+    assert.equal(onWhite["Black"], "21.0:1");
+    assert.equal(onWhite["Gray 700"], "10.4:1");
+    assert.equal(onWhite["Gray 600"], "5.7:1");
+  });
+
+  test("keeps every primitive free of hue", () => {
+    for (const { token } of PRIMITIVES) {
+      const { r, g, b } = resolveColor(tokens, token);
+      assert.ok(r === g && g === b, `${token} has a hue`);
+    }
   });
 
   test("composites a translucent token over the ground before measuring", () => {

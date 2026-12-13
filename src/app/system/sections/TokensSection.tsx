@@ -5,10 +5,13 @@ import styles from "../system.module.css";
 import { PRIMITIVES, SEMANTIC, TYPE_SCALE, describeColour, describeSize, ratioOnBg } from "./tokens";
 
 // Every token, sampled from tokens.css itself. The values and ratios are read
-// at build time, so the swatches can't drift from the file they show.
+// at build time, so the swatches can't drift from the file they show. Each
+// colour gives its value and contrast in both modes; the swatch itself
+// follows whichever mode the page is in.
 export function TokensSection() {
   const css = readFileSync(join(process.cwd(), "src/design-system/tokens.css"), "utf8");
   const phone = parseTokens(css, 0);
+  const light = parseTokens(css, 0, "light");
   const desktop = parseTokens(css, 768);
   const named = (prefix: string) => [...phone.keys()].filter((name) => name.startsWith(prefix));
 
@@ -18,7 +21,7 @@ export function TokensSection() {
       <div className={styles.blocks}>
         <section aria-labelledby="tokens-colour">
           <h3 id="tokens-colour" className={`${styles.label} ${styles.blockHeading}`}>
-            Colour · contrast on tape black
+            Colour · contrast on black, then on white
           </h3>
           <ul className={styles.swatches}>
             {PRIMITIVES.map(({ token, name, role }) => (
@@ -26,7 +29,7 @@ export function TokensSection() {
                 <span className={styles.colour} style={{ background: `var(${token})` }} />
                 <span className={styles.name}>{name}</span>
                 <span className={styles.cap}>
-                  {describeColour(phone, token)} · {ratioOnBg(phone, token)}
+                  {describeColour(phone, token)} · {ratioOnBg(phone, token)} · {ratioOnBg(light, token)}
                 </span>
                 {role && <span className={styles.cap}>{role}</span>}
                 <code className={styles.code}>{token}</code>
@@ -59,15 +62,15 @@ export function TokensSection() {
 
         <section aria-labelledby="tokens-semantic">
           <h3 id="tokens-semantic" className={`${styles.label} ${styles.blockHeading}`}>
-            Semantic colour · contrast on tape black
+            Semantic colour · dark, then light, each on its own ground
           </h3>
           <ul className={styles.swatches}>
             {SEMANTIC.map((token) => (
               <li key={token} className={styles.stack}>
                 <span className={`${styles.colour} ${styles.colourSmall}`} style={{ background: `var(${token})` }} />
                 <code className={styles.code}>{token}</code>
-                <span className={styles.cap}>{describeColour(phone, token)}</span>
-                <span className={styles.cap}>{ratioOnBg(phone, token)}</span>
+                <span className={styles.cap}>Dark {describeColour(phone, token)} · {ratioOnBg(phone, token)}</span>
+                <span className={styles.cap}>Light {describeColour(light, token)} · {ratioOnBg(light, token)}</span>
               </li>
             ))}
           </ul>

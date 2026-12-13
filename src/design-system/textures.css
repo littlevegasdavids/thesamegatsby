@@ -5,9 +5,9 @@
    motion. The grain is static, as on the canvas. */
 
 /* The ground under every page. Screen frames each page; the root takes the
-   ground too, so overscroll shows tape black rather than white. */
+   ground too, so overscroll shows the mode's ground. tokens.css sets the
+   color-scheme with each mode. */
 html {
-  color-scheme: dark;
   background: var(--dg-bg);
 }
 
@@ -65,14 +65,15 @@ body {
   text-shadow: var(--dg-glow-accent);
 }
 
-/* A bone die-cut edge with a hazard offset, following the image's alpha. */
+/* A die-cut edge in the text colour with a grey offset, following the
+   image's alpha. */
 .dg-sticker {
   filter:
-    drop-shadow(2px 0 0 var(--dg-bone-100))
-    drop-shadow(-2px 0 0 var(--dg-bone-100))
-    drop-shadow(0 2px 0 var(--dg-bone-100))
-    drop-shadow(0 -2px 0 var(--dg-bone-100))
-    drop-shadow(3px 3px 0 var(--dg-hazard-500));
+    drop-shadow(2px 0 0 var(--dg-sticker-edge))
+    drop-shadow(-2px 0 0 var(--dg-sticker-edge))
+    drop-shadow(0 2px 0 var(--dg-sticker-edge))
+    drop-shadow(0 -2px 0 var(--dg-sticker-edge))
+    drop-shadow(3px 3px 0 var(--dg-sticker-offset));
 }
 
 .dg-vignette {

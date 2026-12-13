@@ -7,6 +7,7 @@ import { fontVariables } from "../design-system/fonts";
 import "../design-system/tokens.css";
 import "../design-system/textures.css";
 import { token } from "./tokens";
+import { MODE_SCRIPT } from "../design-system/components/ThemeToggle/theme";
 
 const TITLE = "Déjà Gatsby";
 const DESCRIPTION = "Hear 30 seconds of every Déjà Gatsby track, then stream it in full.";
@@ -26,12 +27,18 @@ export const metadata: Metadata = {
 // now-playing bar can pad by the safe-area insets themselves.
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: token("--dg-bg"),
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: token("--dg-white") },
+    { media: "(prefers-color-scheme: dark)", color: token("--dg-black") },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
+      </head>
       <body>
         <Screen>{children}</Screen>
       </body>
